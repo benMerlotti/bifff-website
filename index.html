@@ -101,9 +101,22 @@
         filter: blur(0.7px);
       }
 
-      #reveal a {
+      /* the email is shown sharp so it's easy to read */
+      #reveal.show.sharp,
+      #reveal .copy {
+        filter: none;
+        text-shadow: none;
+      }
+
+      #reveal.show.sharp {
+        opacity: 1;
+      }
+
+      #reveal .copy {
         font-size: inherit;
         text-transform: none;
+        opacity: 1;
+        cursor: copy;
       }
 
       @media (max-width: 480px) {
@@ -139,12 +152,39 @@
       const content = {
         merch: () => document.createTextNode('coming soon'),
         contact: () => {
-          const a = document.createElement('a');
-          a.href = 'mailto:bifffloman@gmail.com';
-          a.textContent = 'bifffloman@gmail.com';
-          return a;
+          const email = 'bifffloman@gmail.com';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'copy';
+          btn.textContent = email;
+          btn.setAttribute('aria-label', `copy ${email}`);
+          btn.addEventListener('click', async () => {
+            btn.textContent = (await copyText(email)) ? 'copied' : email;
+            clearTimeout(btn.timer);
+            btn.timer = setTimeout(() => (btn.textContent = email), 1400);
+          });
+          return btn;
         },
       };
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          // older browsers, or where the clipboard API is blocked
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.append(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        }
+      }
+
       let open = null;
       document.querySelectorAll('[data-reveal]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -158,6 +198,7 @@
           open = key;
           btn.setAttribute('aria-expanded', 'true');
           reveal.replaceChildren(content[key]());
+          reveal.classList.toggle('sharp', key === 'contact');
           reveal.classList.add('show');
         });
       });
