@@ -5,7 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
     <title>bifff</title>
+    <link rel="preload" href="/fonts/Jacquard24-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <style>
+      @font-face {
+        font-family: 'Jacquard 24';
+        src: url('/fonts/Jacquard24-Regular.ttf') format('truetype');
+        font-display: swap;
+      }
+
       html,
       body {
         margin: 0;
@@ -19,15 +26,66 @@
         place-items: center;
       }
 
-      img {
+      /* The logo stays dead center; the nav hangs just below it. */
+      .lockup {
+        position: relative;
+        line-height: 0;
+      }
+
+      .lockup img {
         width: min(80vw, 640px);
         height: auto;
+      }
+
+      nav {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: -0.4em;
+        display: flex;
+        gap: 1.4em;
+        font-family: 'Jacquard 24', serif;
+        font-size: 24px;
+        line-height: 1;
+        text-transform: lowercase;
+        white-space: nowrap;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        opacity: 0.85;
+        text-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+        transition: opacity 0.2s ease;
+      }
+
+      nav a:hover,
+      nav a:focus-visible {
+        opacity: 1;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+      }
+
+      @media (max-width: 480px) {
+        nav {
+          gap: 0.9em;
+          font-size: 20px;
+        }
       }
     </style>
   </head>
   <body>
     <main>
-      <img src="/images/bifff-blur-logo.png" alt="bifff" />
+      <div class="lockup">
+        <img src="/images/bifff-blur-logo.png" alt="bifff" />
+        <nav aria-label="Main">
+          <a href="#music">music</a>
+          <a href="#merch">merch</a>
+          <a href="#watch">watch</a>
+          <a href="#about">about</a>
+          <a href="#contact">contact</a>
+        </nav>
+      </div>
     </main>
   </body>
 </html>
