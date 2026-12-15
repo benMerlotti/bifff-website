@@ -44,7 +44,9 @@
         transform: translateX(-50%);
         margin-top: -0.4em;
         display: flex;
-        gap: 1.4em;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.7em;
         font-family: 'Jacquard 24', serif;
         font-size: 24px;
         line-height: 1;
@@ -52,7 +54,18 @@
         white-space: nowrap;
       }
 
-      nav a {
+      .links {
+        display: flex;
+        gap: 1.4em;
+      }
+
+      nav a,
+      nav button {
+        font: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
         color: #fff;
         text-decoration: none;
         opacity: 0.85;
@@ -63,15 +76,42 @@
       }
 
       nav a:hover,
-      nav a:focus-visible {
+      nav a:focus-visible,
+      nav button:hover,
+      nav button:focus-visible,
+      nav button[aria-expanded='true'] {
         opacity: 1;
         filter: blur(0.2px);
         text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
       }
 
+      /* "coming soon" / email line that appears under the links */
+      #reveal {
+        margin: 0;
+        min-height: 1em;
+        font-size: 0.8em;
+        color: #fff;
+        opacity: 0;
+        filter: blur(3px);
+        transition: opacity 0.35s ease, filter 0.35s ease;
+      }
+
+      #reveal.show {
+        opacity: 0.85;
+        filter: blur(0.7px);
+      }
+
+      #reveal a {
+        font-size: inherit;
+        text-transform: none;
+      }
+
       @media (max-width: 480px) {
-        nav {
+        .links {
           gap: 0.9em;
+        }
+
+        nav {
           font-size: 20px;
         }
       }
@@ -82,12 +122,45 @@
       <div class="lockup">
         <img src="/images/bifff-blur-logo.png" alt="bifff" />
         <nav aria-label="Main">
-          <a href="#music">music</a>
-          <a href="#merch">merch</a>
-          <a href="#watch">watch</a>
-          <a href="#contact">contact</a>
+          <div class="links">
+            <a href="https://open.spotify.com/artist/5ybELHdvnhCNrLC1zpuShM" target="_blank" rel="noopener">music</a>
+            <button type="button" data-reveal="merch" aria-expanded="false" aria-controls="reveal">merch</button>
+            <a href="https://www.youtube.com/@offficial_bifff" target="_blank" rel="noopener">watch</a>
+            <a href="https://www.instagram.com/offficial_bifff/" target="_blank" rel="noopener">follow</a>
+            <button type="button" data-reveal="contact" aria-expanded="false" aria-controls="reveal">contact</button>
+          </div>
+          <p id="reveal" aria-live="polite"></p>
         </nav>
       </div>
     </main>
+    <script>
+      // merch and contact don't leave the page: they reveal a line under the nav.
+      const reveal = document.getElementById('reveal');
+      const content = {
+        merch: () => document.createTextNode('coming soon'),
+        contact: () => {
+          const a = document.createElement('a');
+          a.href = 'mailto:bifffloman@gmail.com';
+          a.textContent = 'bifffloman@gmail.com';
+          return a;
+        },
+      };
+      let open = null;
+      document.querySelectorAll('[data-reveal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.reveal;
+          document.querySelectorAll('[data-reveal]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+          if (open === key) {
+            open = null;
+            reveal.classList.remove('show');
+            return;
+          }
+          open = key;
+          btn.setAttribute('aria-expanded', 'true');
+          reveal.replaceChildren(content[key]());
+          reveal.classList.add('show');
+        });
+      });
+    </script>
   </body>
 </html>
