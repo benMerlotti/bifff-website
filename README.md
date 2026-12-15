@@ -1,6 +1,6 @@
 # bifff-website
 
-Website for bifff. The homepage is the blurred bifff logo centered over a full-screen background photo, with a small nav (music, merch, watch, about, contact) underneath. The nav links are placeholders until those pages exist.
+Website for bifff. The homepage is the blurred bifff logo centered over a full-screen background photo, with a small nav (music, merch, watch, contact) underneath. The nav links are placeholders until those pages exist.
 
 ## Run it
 
