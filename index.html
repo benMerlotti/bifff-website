@@ -13,6 +13,11 @@
         font-display: swap;
       }
 
+      :root {
+        /* one softness for all the nav text, matching the blurred logo */
+        --soft: 0.45px;
+      }
+
       html,
       body {
         margin: 0;
@@ -70,7 +75,7 @@
         text-decoration: none;
         opacity: 0.85;
         /* soft-focus to match the blurred logo; sharpens on hover */
-        filter: blur(0.7px);
+        filter: blur(var(--soft));
         text-shadow: 0 0 4px rgba(255, 255, 255, 0.45), 0 0 6px rgba(0, 0, 0, 0.4);
         transition: opacity 0.2s ease, filter 0.2s ease;
       }
@@ -98,18 +103,13 @@
 
       #reveal.show {
         opacity: 1;
-        filter: blur(0.35px); /* a little softness */
+        filter: blur(var(--soft));
       }
 
-      /* the email is shown sharp so it's easy to read */
-      #reveal.show.sharp,
+      /* the email takes its blur from #reveal, so don't blur it twice */
       #reveal .copy {
         filter: none;
         text-shadow: none;
-      }
-
-      #reveal.show.sharp {
-        opacity: 1;
       }
 
       #reveal .copy {
