@@ -56,13 +56,16 @@
         color: #fff;
         text-decoration: none;
         opacity: 0.85;
-        text-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
-        transition: opacity 0.2s ease;
+        /* soft-focus to match the blurred logo; sharpens on hover */
+        filter: blur(0.7px);
+        text-shadow: 0 0 4px rgba(255, 255, 255, 0.45), 0 0 6px rgba(0, 0, 0, 0.4);
+        transition: opacity 0.2s ease, filter 0.2s ease;
       }
 
       nav a:hover,
       nav a:focus-visible {
         opacity: 1;
+        filter: blur(0.2px);
         text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
       }
 
